@@ -1,6 +1,6 @@
 # habr2md
 
-Simple CLI tool to download and convert Habr articles into clean Markdown.
+**habr2md** is a simple CLI tool to download and convert articles from [Habr](https://habr.com/) — a popular Russian tech blog and knowledge-sharing platform — into clean Markdown.
 
 It:
 - extracts only article content
