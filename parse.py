@@ -12,7 +12,7 @@ def slugify(text: str) -> str:
     return text.strip("-")
 
 
-url = input("Podaj link do artykułu z Habr: ").strip()
+url = input("Please provide article link from HABR: ").strip()
 
 headers = {
     "User-Agent": "Mozilla/5.0"
@@ -26,7 +26,7 @@ soup = BeautifulSoup(response.text, "html.parser")
 # nowy layout Habr
 article = soup.select_one("#post-content-body .article-formatted-body")
 if not article:
-    raise Exception("Nie znaleziono treści artykułu")
+    raise Exception("Content for article was not found")
 
 # tytuł
 title_tag = soup.find("h1")
@@ -55,4 +55,4 @@ with open(output_path, "w", encoding="utf-8") as f:
     f.write(f"# {title}\n\n")
     f.write(markdown_text)
 
-print(f"Zapisano do: {output_path}")
+print(f"Saved to: {output_path}")
